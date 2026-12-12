@@ -1,4 +1,4 @@
-CREATE TABLE dim_tracks (
+CREATE TABLE IF NOT EXISTS dim_tracks (
     track_id VARCHAR PRIMARY KEY,
     canonical_name VARCHAR NOT NULL,
     surface VARCHAR NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE dim_tracks (
     is_drafting_pack BOOLEAN NOT NULL
 );
 
-CREATE TABLE dim_races (
+CREATE TABLE IF NOT EXISTS dim_races (
     race_id VARCHAR PRIMARY KEY,
     season_year INTEGER NOT NULL,
     race_number INTEGER NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE dim_races (
     FOREIGN KEY (track_id) REFERENCES dim_tracks(track_id)
 );
 
-CREATE TABLE fact_broadcast_metrics (
+CREATE TABLE IF NOT EXISTS fact_broadcast_metrics (
     race_id VARCHAR PRIMARY KEY,
     network VARCHAR,
     viewers_millions DOUBLE,
