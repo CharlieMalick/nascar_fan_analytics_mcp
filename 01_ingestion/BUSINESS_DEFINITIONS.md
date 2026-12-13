@@ -27,7 +27,7 @@ This document serves as the single source of truth for analytical definitions, t
 Every canonical track in `dim_tracks` is classified into one of five mutually exclusive `track_type` values, paired with a separate `is_drafting_pack` boolean flag (`TRUE` for pack/drafting-style racing, `FALSE` otherwise):
 
 - **`Superspeedway`:** High-banked drafting ovals `>= 2.50` miles (`Daytona International Speedway`, `Talladega Superspeedway`). `is_drafting_pack = TRUE`.
-- **`Intermediate`:** Paved ovals between `1.25` and `2.00` miles (`Atlanta/EchoPark`, `Auto Club`, `Charlotte Oval`, `Chicagoland`, `Homestead-Miami`, `Kansas`, `Las Vegas`, `Michigan`, `Nashville`, `Texas`, `World Wide Technology Raceway at Gateway`). Set `is_drafting_pack = TRUE` for `Atlanta/EchoPark` and `FALSE` for other intermediates.
+- **`Intermediate`:** Paved ovals between `1.25` and `2.00` miles (`Atlanta/EchoPark`, `Auto Club`, `Charlotte Oval`, `Chicagoland`, `Darlington`, `Homestead-Miami`, `Kansas`, `Las Vegas`, `Michigan`, `Nashville`, `Texas`, `World Wide Technology Raceway at Gateway`). Set `is_drafting_pack = TRUE` for `Atlanta/EchoPark` and `FALSE` for other intermediates.
 - **`Short_Track`:** Paved ovals `< 1.10` miles (`Bristol Oval`, `Dover`, `Iowa`, `Martinsville`, `New Hampshire`, `North Wilkesboro`, `Phoenix`, `Richmond`). `is_drafting_pack = FALSE`.
 - **`Road_Course`:** Purpose-built road circuits, rovals, and street circuits (`Autodromo Hermanos Rodriguez`, `Charlotte Roval`, `Chicago Street Course`, `Circuit of the Americas`, `Indianapolis Road Course`, `Naval Base Coronado`, `Road America`, `Sonoma`, `Watkins Glen`). `is_drafting_pack = FALSE`.
 - **`Unique_Oval_or_Dirt`:** Non-standard flat/rectangular/triangular ovals or dirt surfaces (`Pocono Raceway` [2.50-mile flat triangular oval], `Indianapolis Oval` [2.50-mile flat rectangular oval], `Bristol Dirt Track`). `is_drafting_pack = FALSE`.
@@ -72,3 +72,23 @@ Every canonical track in `dim_tracks` is classified into one of five mutually ex
 
 - **Do:** Always join tables on canonical `track_id` and `race_id`; use `is_drafting_pack = TRUE` when answering queries about pack/drafting racing across both superspeedways and Atlanta/EchoPark; compare `actual_laps` against `scheduled_laps` when discussing overtime finishes.
 - **Don't:** Do not treat `Indianapolis Oval` and `Indianapolis Road Course` as the same layout; do not compare `viewers_millions` across different days of week, time slots, or streaming/linear windows without noting those differences; do not include exhibition/non-points races in `race_number` `1–36` points-season aggregations.
+
+---
+
+## 7. Known Deviations & Rulings (Dec 2026)
+
+The ingestion code and this document were found to disagree in the places below. The rulings in this section are authoritative; `ingest.py` and its tests must conform to them.
+
+| # | Topic | Ruling | Rationale |
+|---|---|---|---|
+| 1 | Atlanta / EchoPark | One canonical `track_id` (`ATLANTA`). `Atlanta Motor Speedway` and `EchoPark Speedway` both map to it. | Same physical 1.54-mile venue; a sponsor rename must not split its history. |
+| 2 | `track_type` values | Exactly five: `Superspeedway`, `Intermediate`, `Short_Track`, `Road_Course`, `Unique_Oval_or_Dirt`. Drafting is carried only by `is_drafting_pack`, never by a sixth type. | Keeps types mutually exclusive and queryable. |
+| 3 | `track_id` format | Uppercase snake case (e.g., `CHARLOTTE_OVAL`, `INDY_ROAD`). | The MCP agent and the SQL must use one identifier convention. |
+| 4 | Gateway | `Intermediate` (1.25 miles). | The `Short_Track` rule is `< 1.10` miles, and Gateway is longer than that. |
+| 5 | Darlington | Added to `Intermediate` (1.366 miles, paved, `is_drafting_pack = FALSE`). | It was missing from the §2 taxonomy. |
+| 6 | Southern 500 crown jewel | `is_crown_jewel` is TRUE only when the race name identifies the Southern 500. It is never inferred from `race_number`. | Race position changes with the schedule; other Darlington races (including playoff races) are not crown jewels. |
+| 7 | Street courses | `Chicago Street Course` and `Naval Base Coronado` are `Road_Course`. | Matches §2, which includes street circuits in this type. |
+
+### Open questions
+- Source and terms of use for `cup_series.parquet` and for `viewers_millions` are not yet documented.
+- `fact_broadcast_metrics` is defined but not yet loaded.
