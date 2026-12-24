@@ -15,7 +15,7 @@ ALLOWED_TRACK_TYPES = {
 
 EXPECTED_UNIQUE_OVAL_OR_DIRT = {"POCONO", "INDY_OVAL", "BRISTOL_DIRT"}
 UPPER_SNAKE_RE = re.compile(r"^[A-Z0-9]+(?:_[A-Z0-9]+)*$")
-RACE_ID_RE = re.compile(r"^\d{4}_\d{2}$")
+RACE_ID_RE = re.compile(r"^\d{4}_R\d{2}$")
 
 
 @pytest.fixture(scope="module")
