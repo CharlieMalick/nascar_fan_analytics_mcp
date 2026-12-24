@@ -83,6 +83,13 @@ The pipeline expects these columns: `Season`, `Race`, `Name`, `Track`, `Surface`
 4. Builds `dim_tracks`, `dim_races` and `fact_broadcast_metrics`, validating keys, nulls and lap logic along the way.
 5. Loads all three tables in one transaction, with an explicit column list for every insert.
 
+## Data source
+
+Race results come from the `nascaR.data` project (Kyle Grealis), file `cup_series.parquet`,
+downloaded November 19, 2026. That project states its data is sourced with permission from
+DriverAverages.com. The data file is not included in this repository; see the package and
+source site for their license and terms before redistributing.
+
 ## Data-quality tests
 
 `tests/test_warehouse_dq.py` runs against the built database and checks:
