@@ -88,7 +88,12 @@ The ingestion code and this document were found to disagree in the places below.
 | 5 | Darlington | Added to `Intermediate` (1.366 miles, paved, `is_drafting_pack = FALSE`). | It was missing from the §2 taxonomy. |
 | 6 | Southern 500 crown jewel | `is_crown_jewel` is TRUE only when the race name identifies the Southern 500. It is never inferred from `race_number`. | Race position changes with the schedule; other Darlington races (including playoff races) are not crown jewels. |
 | 7 | Street courses | `Chicago Street Course` and `Naval Base Coronado` are `Road_Course`. | Matches §2, which includes street circuits in this type. |
+| 8 | `race_id` format | `YYYY_Rnn` (e.g., `2022_R01`, `2026_R36`). | Self-describing, sorts correctly, and is enforced by the test suite. |
+| 9 | Shortened races | `actual_laps < scheduled_laps` is valid only for races on the documented `SHORTENED_RACES` list in `ingest.py`; the reason is stored in `broadcast_notes`. Any other shortfall fails the load. | Weather and darkness shortenings are real, but an unexplained shortfall should stop the pipeline. |
+| 10 | `scheduled_laps` source | Derived from the most common `actual_laps` per (`track_id`, `race_name`), with manual overrides in `SCHEDULED_LAPS_OVERRIDES`. It is **not** taken from an official schedule. | Overtime shows up only for race names that appear in more than one season; this is a known limitation. |
+| 11 | `fact_broadcast_metrics` status | Loaded for all 180 races. `network` and `viewers_millions` are currently NULL pending a documented, licensed source. | Keeps the table complete while the viewership source is resolved. |
 
 ### Open questions
 - Source and terms of use for `cup_series.parquet` and for `viewers_millions` are not yet documented.
-- `fact_broadcast_metrics` is defined but not yet loaded.
+- 2026 race 32 maps to the Charlotte oval ("Bank of America 400"), while 2022–2025 race 32 was the Roval. Confirm against an official schedule whether this is a real layout change or a source-data error.
+- `SCHEDULED_LAPS_OVERRIDES` entries are not yet verified against official results (for example, the 2025 Chicago entry).

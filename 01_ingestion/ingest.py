@@ -420,6 +420,13 @@ def build_fact_broadcast_metrics(sliced: pd.DataFrame, dim_races_df: pd.DataFram
     if not stale.empty:
         raise ValueError(f"SHORTENED_RACES lists races that were not shortened in the data: {stale.to_dict(orient='records')}")
 
+    bad = fact_df[
+        (fact_df["actual_laps"] < fact_df["scheduled_laps"])
+        & fact_df["broadcast_notes"].isna()
+    ]
+    if not bad.empty:
+        raise ValueError(f"actual_laps < scheduled_laps without override: {bad.to_dict(orient='records')}")
+
     return fact_df
 
 
