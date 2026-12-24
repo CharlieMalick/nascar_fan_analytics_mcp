@@ -17,6 +17,8 @@ NULL_LENGTH_OVERRIDES = {
     "North Wilkesboro Speedway": 0.625,
 }
 
+RACE_ID_RE = re.compile(r"^\d{4}_R\d{2}$")
+
 NULL_SURFACE_OVERRIDES = {
     "EchoPark Speedway": "paved",
     "Chicagoland Speedway": "paved",

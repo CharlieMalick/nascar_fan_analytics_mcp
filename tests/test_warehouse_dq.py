@@ -150,8 +150,10 @@ def test_playoff_window_flag(conn):
     ).fetchone()[0]
     assert mismatches == 0
 
+
+
 def test_fact_broadcast_metrics_integrity(conn):
-    fact_count, distinct_races, null_req, invalid_laps = conn.execute(
+    fact_count, distinct_races, null_req, unexplained_short, stale_notes = conn.execute(
         """
         SELECT
             COUNT(*),
@@ -163,7 +165,8 @@ def test_fact_broadcast_metrics_integrity(conn):
                    OR scheduled_laps IS NULL
                    OR actual_laps IS NULL
             ),
-            COUNT(*) FILTER (WHERE actual_laps < scheduled_laps)
+            COUNT(*) FILTER (WHERE actual_laps < scheduled_laps AND broadcast_notes IS NULL),
+            COUNT(*) FILTER (WHERE broadcast_notes IS NOT NULL AND actual_laps >= scheduled_laps)
         FROM fact_broadcast_metrics
         """
     ).fetchone()
@@ -180,5 +183,6 @@ def test_fact_broadcast_metrics_integrity(conn):
     assert fact_count == 180
     assert distinct_races == 180
     assert null_req == 0
-    assert invalid_laps == 0
+    assert unexplained_short == 0, "A short race has no explanation in broadcast_notes"
+    assert stale_notes == 0, "A broadcast_notes entry exists on a race that was not short"
     assert orphan_facts == 0
