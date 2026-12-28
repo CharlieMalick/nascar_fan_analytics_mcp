@@ -1,7 +1,6 @@
 from __future__ import annotations
-
 import pytest
-
+import duckdb
 from mcp_server.db import UnsafeQueryError, query_readonly, validate_readonly_sql
 from mcp_server.server import compare_track_types, get_race_metrics, list_tracks_and_types
 
@@ -38,3 +37,10 @@ def test_mcp_tools_return_expected_shapes() -> None:
     crowns_2024 = get_race_metrics(season_year=2024, crown_jewels_only=True, limit=50)
     assert len(crowns_2024) > 0
     assert all("went_to_overtime" in row for row in crowns_2024)
+
+@pytest.mark.parametrize("table_function", ["read_text", "read_csv", "glob"])
+def test_filesystem_table_functions_are_blocked(tmp_path, table_function: str) -> None:
+    secret = tmp_path / "secret.txt"
+    secret.write_text("hello")
+    with pytest.raises(duckdb.Error):
+        query_readonly(f"SELECT * FROM {table_function}('{secret}')")

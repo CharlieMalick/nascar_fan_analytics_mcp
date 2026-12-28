@@ -59,7 +59,11 @@ def query_readonly(
             f"DuckDB warehouse not found at {target}. Run 01_ingestion/ingest.py first."
         )
 
-    con = duckdb.connect(str(target), read_only=True)
+    con = duckdb.connect(
+    str(target),
+    read_only=True,
+    config={"enable_external_access": False},
+    )
     try:
         query_params = list(params or []) + [bounded_limit]
         cursor = con.execute(wrapped_sql, query_params)
