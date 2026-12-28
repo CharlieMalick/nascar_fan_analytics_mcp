@@ -230,6 +230,27 @@ These are the real problems, in roughly the order I hit them. Each one changed h
 - **Short tracks and road courses have the fewest lead changes** (about 7 distinct leaders per race). Road courses stand out for the combination of few leaders and a relatively high overtime rate (29.6%), while short tracks and the unique ovals have the lowest overtime rates (about 10–12%).
 - **Only three races were shortened** across five seasons: the 2024 and 2026 Coca-Cola 600 (rain; both counted under intermediates) and the 2024 Chicago street race (darkness and rain; a road course).
 
+**Other cuts** (the same measures, sliced by the dashboard's other filters):
+
+| Cut | Group | Races | Avg distinct leaders | Overtime rate |
+|---|---|---|---|---|
+| Season | 2022 | 36 | 10.03 | 16.7% |
+| | 2023 | 36 | 10.03 | 22.2% |
+| | 2024 | 36 | 11.06 | 30.6% |
+| | 2025 | 36 | 10.17 | 27.8% |
+| | 2026 | 36 | 9.97 | 19.4% |
+| Drafting-pack track | Yes | 30 | 17.67 | 43.3% |
+| | No | 150 | 8.77 | 19.3% |
+| Playoff race | Yes | 50 | 9.84 | 16.0% |
+| | No | 130 | 10.41 | 26.2% |
+| Crown jewel | Yes | 18 | 13.28 | 27.8% |
+| | No | 162 | 9.91 | 22.8% |
+
+- **Drafting-pack tracks are the clearest split in the data.** The 30 races at superspeedways and Atlanta average 17.67 distinct leaders against 8.77 everywhere else (about double), and run past scheduled distance 43.3% of the time against 19.3%. This is the superspeedway finding again, with Atlanta included.
+- **Lead changes are flat from season to season.** The average sits between 9.97 and 11.06 across all five seasons, and 2024 is the only one that stands out. Overtime rate swings more (16.7% to 30.6%), but that is only 6 to 11 overtime races per season, so I wouldn't read a trend into it. 2024 is the high point for both measures; this analysis can't say whether that was chance or something specific to that season.
+- **Playoff races had slightly fewer distinct leaders (9.84 vs. 10.41) and a lower overtime rate (16.0% vs. 26.2%; 8 of 50 races vs. 34 of 130).** The two windows use a different mix of tracks, and this project doesn't control for that, so the gap isn't evidence that playoff races are different on their own.
+- **Crown jewels averaged more distinct leaders (13.28 vs. 9.91) and ran slightly more overtime (27.8% vs. 22.8%).** That is only 18 races, and five of them are the Daytona 500, a drafting-pack superspeedway race, so much of the difference may come from track type and not from the events themselves.
+
 **How much to trust these numbers**
 
 - This is a descriptive analysis of 180 races. There are no significance tests or confidence intervals, and the smaller groups contain few races (27 road courses and only 10 on the unique ovals and dirt), so their rates can swing a lot on one or two events. One race is 10 percentage points of the unique-oval overtime rate.

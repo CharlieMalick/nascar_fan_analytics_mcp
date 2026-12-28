@@ -125,6 +125,7 @@ if not filtered.empty:
         .mean()
         .sort_values("season_year")
     )
+    season_trend["season_year"] = season_trend["season_year"].astype(str)
     st.line_chart(season_trend.set_index("season_year")["distinct_leaders"])
 
 # Race explorer
