@@ -1,0 +1,1 @@
+"""Read-only DuckDB query utilities and MCP server for NASCAR Cup Series analytics."""
